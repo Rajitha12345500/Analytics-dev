@@ -1,0 +1,29 @@
+default:
+  target: dev
+  outputs:
+
+    dev: # User-Password config
+      type: snowflake
+      account: sbd_caspian.us-east-1
+      user: "{{ env_var('DBT_DEV_USER') }}"
+      password: "{{ env_var('DBT_DEV_PASSWORD') }}"
+      role: RXV0616_DEV
+      database: DEV_EDW
+      warehouse: COMPUTE_WH
+      schema: CONSOLIDATED
+      threads: 5
+      client_session_keep_alive: False
+      query_tag: dbt_special
+
+    test: # User-Password config
+      type: snowflake
+      account: sbd_caspian.us-east-1
+      user: "{{ env_var('DBT_TEST_USER') }}"
+      password: "{{ env_var('DBT_TEST_PASSWORD') }}"
+      role: RXV0616_DEV
+      database: TEST_EDW
+      warehouse: COMPUTE_WH
+      schema: CONSOLIDATED
+      threads: 5
+      client_session_keep_alive: False
+      query_tag: dbt_special
